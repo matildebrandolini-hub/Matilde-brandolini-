@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matilde Brandolini – Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --sand:    #f5ede0;
+      --cream:   #fdf8f2;
+      --terracotta: #c9694f;
+      --terracotta-light: #e38a6f;
+      --teal:    #2a7f8f;
+      --teal-dark: #1a5f6f;
+      --gold:    #d4a843;
+      --dark:    #1c1c1e;
+      --mid:     #4a4a4a;
+      --light:   #888;
+      --radius:  16px;
+      --shadow:  0 8px 40px rgba(0,0,0,.10);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      line-height: 1.7;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 2.5rem;
+      background: rgba(253,248,242,.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--terracotta);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: .9rem; font-weight: 500;
+      color: var(--mid); transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--terracotta); }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      background:
+        linear-gradient(135deg, rgba(201,105,79,.12) 0%, rgba(42,127,143,.10) 100%),
+        var(--cream);
+      padding: 7rem 2.5rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9694f' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1100px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 420px; gap: 5rem; align-items: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(201,105,79,.12);
+      color: var(--terracotta);
+      font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      padding: .35rem 1rem; border-radius: 50px; margin-bottom: 1.4rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 900; line-height: 1.1;
+      color: var(--dark); margin-bottom: 1.2rem;
+    }
+    .hero h1 span { color: var(--terracotta); }
+    .hero-headline {
+      font-size: 1.05rem; color: var(--mid); margin-bottom: 2rem;
+      border-left: 3px solid var(--gold); padding-left: 1rem;
+    }
+    .hero-bio { font-size: 1rem; color: var(--mid); margin-bottom: 2.5rem; max-width: 480px; }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .85rem 2rem; border-radius: 50px;
+      font-size: .95rem; font-weight: 600; text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+    .btn-primary { background: var(--terracotta); color: #fff; }
+    .btn-outline {
+      border: 2px solid var(--terracotta); color: var(--terracotta);
+      background: transparent;
+    }
+
+    /* Avatar card */
+    .hero-card {
+      background: #fff; border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 2.5rem 2rem; text-align: center;
+      animation: floatCard 6s ease-in-out infinite;
+    }
+    @keyframes floatCard {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+    .avatar {
+      width: 120px; height: 120px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--terracotta), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem; font-weight: 700; color: #fff;
+      margin: 0 auto 1.2rem;
+      box-shadow: 0 8px 24px rgba(201,105,79,.35);
+    }
+    .hero-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; margin-bottom: .3rem;
+    }
+    .hero-card p { font-size: .85rem; color: var(--light); margin-bottom: 1.5rem; }
+    .card-stats {
+      display: flex; justify-content: center; gap: 1.5rem;
+      padding-top: 1.2rem; border-top: 1px solid #f0f0f0;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700; color: var(--terracotta);
+    }
+    .stat-label { font-size: .72rem; color: var(--light); text-transform: uppercase; letter-spacing: .06em; }
+
+    /* ── Sections shared ── */
+    section { padding: 6rem 2.5rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block;
+      font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--terracotta); margin-bottom: .6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700; margin-bottom: 3.5rem;
+    }
+    .section-title span { color: var(--terracotta); }
+
+    /* ── About ── */
+    #about { background: var(--sand); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .about-text p { color: var(--mid); margin-bottom: 1rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+    .pill {
+      background: var(--cream);
+      border: 1.5px solid rgba(201,105,79,.25);
+      color: var(--terracotta);
+      border-radius: 50px; padding: .4rem 1.1rem;
+      font-size: .82rem; font-weight: 500;
+    }
+    .about-highlights { display: flex; flex-direction: column; gap: 1.2rem; }
+    .highlight-card {
+      background: #fff; border-radius: var(--radius);
+      padding: 1.5rem; display: flex; gap: 1.2rem; align-items: flex-start;
+      box-shadow: 0 4px 20px rgba(0,0,0,.07);
+      transition: transform .25s;
+    }
+    .highlight-card:hover { transform: translateX(6px); }
+    .hi-icon {
+      width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .hi-icon.orange { background: rgba(201,105,79,.12); color: var(--terracotta); }
+    .hi-icon.teal   { background: rgba(42,127,143,.12);  color: var(--teal); }
+    .hi-icon.gold   { background: rgba(212,168,67,.12);  color: var(--gold); }
+    .hi-text h4 { font-size: .95rem; font-weight: 600; margin-bottom: .2rem; }
+    .hi-text p  { font-size: .85rem; color: var(--light); }
+
+    /* ── Education ── */
+    #education { background: var(--cream); }
+    .timeline { position: relative; padding-left: 2.5rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(to bottom, var(--terracotta), var(--teal));
+      border-radius: 2px;
+    }
+    .tl-item { position: relative; margin-bottom: 2.8rem; }
+    .tl-item::before {
+      content: ''; position: absolute; left: -2.95rem; top: .35rem;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--terracotta);
+      border: 3px solid var(--cream);
+      box-shadow: 0 0 0 3px rgba(201,105,79,.25);
+    }
+    .tl-date {
+      font-size: .78rem; color: var(--terracotta); font-weight: 600;
+      letter-spacing: .07em; text-transform: uppercase; margin-bottom: .3rem;
+    }
+    .tl-title { font-size: 1.05rem; font-weight: 600; margin-bottom: .2rem; }
+    .tl-sub   { font-size: .88rem; color: var(--teal); font-weight: 500; margin-bottom: .4rem; }
+    .tl-desc  { font-size: .9rem; color: var(--mid); }
+
+    /* ── Experience ── */
+    #experience { background: var(--sand); }
+    .exp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .exp-card {
+      background: #fff; border-radius: var(--radius);
+      padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+      border-top: 4px solid var(--terracotta);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .exp-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,.12); }
+    .exp-card:nth-child(2) { border-top-color: var(--teal); }
+    .exp-card:nth-child(3) { border-top-color: var(--gold); }
+    .exp-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .exp-title { font-size: 1.1rem; font-weight: 700; margin-bottom: .2rem; }
+    .exp-where { font-size: .85rem; color: var(--teal); font-weight: 500; margin-bottom: .8rem; }
+    .exp-desc { font-size: .9rem; color: var(--mid); }
+
+    /* ── Skills ── */
+    #skills { background: var(--cream); }
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .skill-group h3 {
+      font-size: 1rem; font-weight: 600; margin-bottom: 1.4rem;
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .skill-group h3 i { color: var(--terracotta); }
+    .skill-bar { margin-bottom: 1.2rem; }
+    .skill-label {
+      display: flex; justify-content: space-between;
+      font-size: .88rem; color: var(--mid); margin-bottom: .45rem;
+    }
+    .bar-track {
+      height: 8px; background: #f0ece8; border-radius: 50px; overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%; border-radius: 50px;
+      background: linear-gradient(90deg, var(--terracotta), var(--gold));
+      animation: growBar 1.5s ease both;
+    }
+    @keyframes growBar {
+      from { width: 0 !important; }
+    }
+    .cert-list { list-style: none; display: flex; flex-direction: column; gap: .9rem; }
+    .cert-item {
+      display: flex; align-items: center; gap: .9rem;
+      background: var(--sand); border-radius: 12px; padding: .9rem 1.2rem;
+    }
+    .cert-icon {
+      width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(201,105,79,.12); color: var(--terracotta); font-size: .9rem;
+    }
+    .cert-name { font-size: .9rem; font-weight: 600; }
+    .cert-sub  { font-size: .78rem; color: var(--light); }
+
+    /* Soft skills */
+    .soft-skills { margin-top: 3.5rem; }
+    .soft-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;
+    }
+    .soft-card {
+      background: var(--sand); border-radius: var(--radius); padding: 1.3rem;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: .6rem;
+      transition: transform .2s;
+    }
+    .soft-card:hover { transform: translateY(-4px); }
+    .soft-card i { font-size: 1.5rem; color: var(--terracotta); }
+    .soft-card span { font-size: .85rem; font-weight: 500; color: var(--mid); }
+
+    /* ── Interests ── */
+    #interests { background: linear-gradient(135deg, #1a5f6f 0%, #2a7f8f 100%); }
+    #interests .section-title { color: #fff; }
+    #interests .section-title span { color: var(--gold); }
+    #interests .section-tag { color: rgba(255,255,255,.7); }
+    .interests-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .interest-card {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.15);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius); padding: 2.5rem 1.5rem;
+      text-align: center; color: #fff;
+      transition: background .3s, transform .25s;
+    }
+    .interest-card:hover {
+      background: rgba(255,255,255,.2); transform: translateY(-6px);
+    }
+    .interest-card i { font-size: 2.5rem; margin-bottom: 1rem; display: block; color: var(--gold); }
+    .interest-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: .5rem; }
+    .interest-card p  { font-size: .85rem; opacity: .8; }
+
+    /* ── Contact ── */
+    #contact { background: var(--cream); }
+    .contact-wrapper {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .contact-intro .section-title { margin-bottom: 1rem; }
+    .contact-intro p { color: var(--mid); margin-bottom: 2rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 1rem;
+      background: var(--sand); border-radius: 14px; padding: 1.1rem 1.4rem;
+      text-decoration: none; color: var(--dark);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .contact-link:hover { transform: translateX(6px); box-shadow: var(--shadow); }
+    .cl-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .cl-icon.terracotta { background: rgba(201,105,79,.12); color: var(--terracotta); }
+    .cl-icon.teal       { background: rgba(42,127,143,.12);  color: var(--teal); }
+    .cl-label { font-size: .78rem; color: var(--light); }
+    .cl-value { font-size: .95rem; font-weight: 600; }
+    .contact-card {
+      background: #fff; border-radius: 24px;
+      box-shadow: var(--shadow); padding: 3rem 2.5rem; text-align: center;
+    }
+    .contact-card .avatar { width: 90px; height: 90px; font-size: 2rem; }
+    .contact-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; margin: 1rem 0 .3rem;
+    }
+    .contact-card p { font-size: .9rem; color: var(--light); }
+    .contact-divider { border: none; border-top: 1px solid #f0ede9; margin: 1.5rem 0; }
+    .availability {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(42,127,143,.08); color: var(--teal);
+      border-radius: 50px; padding: .5rem 1.2rem; font-size: .85rem; font-weight: 500;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #3db87a; animation: pulse 2s infinite; }
+    @keyframes pulse {
+      0%,100% { opacity:1; }
+      50%      { opacity:.4; }
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--dark); color: rgba(255,255,255,.6);
+      text-align: center; padding: 2.5rem;
+      font-size: .85rem;
+    }
+    footer a { color: var(--terracotta); text-decoration: none; }
+    footer span { color: var(--terracotta); }
+
+    /* ── Animations ── */
+    .fade-up {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: none; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .hero-inner      { grid-template-columns: 1fr; }
+      .hero-card       { display: none; }
+      .about-grid      { grid-template-columns: 1fr; }
+      .skills-grid     { grid-template-columns: 1fr; }
+      .interests-grid  { grid-template-columns: 1fr 1fr; }
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .contact-card    { display: none; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { gap: 1.2rem; }
+      section { padding: 4rem 1.2rem; }
+      .interests-grid { grid-template-columns: 1fr; }
+      .soft-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ───────────── NAV ───────────── -->
+<nav>
+  <a href="#" class="nav-logo">MB</a>
+  <ul class="nav-links">
+    <li><a href="#about">Chi sono</a></li>
+    <li><a href="#education">Formazione</a></li>
+    <li><a href="#experience">Esperienza</a></li>
+    <li><a href="#skills">Competenze</a></li>
+    <li><a href="#contact">Contatti</a></li>
+  </ul>
+</nav>
+
+<!-- ───────────── HERO ───────────── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <span class="hero-tag">Portfolio Personale</span>
+      <h1>Ciao, sono<br /><span>Matilde</span><br />Brandolini.</h1>
+      <p class="hero-headline">
+        Studentessa di Turismo Management e Cultura &nbsp;|&nbsp;
+        Appassionata di ospitalità e relazioni internazionali
+      </p>
+      <p class="hero-bio">
+        Mi piace esplorare nuove culture, trascorrere tempo con i bambini e tenermi
+        in forma. Ho esperienza nel mondo dell'animazione e un forte interesse per
+        il settore dell'ospitalità internazionale.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Contattami</a>
+        <a href="#experience" class="btn btn-outline"><i class="fa-solid fa-briefcase"></i> Esperienze</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="avatar">MB</div>
+      <h3>Matilde Brandolini</h3>
+      <p>Milano, Italia</p>
+      <div class="card-stats">
+        <div class="stat">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Lingue B2</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Esperienze</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Passione</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── ABOUT ───────────── -->
+<section id="about">
+  <div class="section-inner">
+    <span class="section-tag">Su di me</span>
+    <h2 class="section-title">Chi <span>sono</span></h2>
+    <div class="about-grid fade-up">
+      <div class="about-text">
+        <p>
+          Sono Matilde, studentessa universitaria presso <strong>IULM – Milano</strong>,
+          dove seguo il corso in Turismo Management e Cultura. Ho frequentato il
+          <strong>Liceo Linguistico Galileo Galilei</strong> di Legnano, che mi ha dato
+          una solida base linguistica e interculturale.
+        </p>
+        <p>
+          Sono una persona curiosa, flessibile e sempre pronta a mettermi in gioco.
+          Ho avuto modo di lavorare come animatrice e babysitter, esperienze che mi
+          hanno insegnato a gestire gruppi, comunicare con empatia e mantenere
+          la calma nei momenti di pressione.
+        </p>
+        <p>
+          Credo che il turismo sia uno strumento potente per avvicinare persone e culture:
+          è questa visione che guida i miei studi e le mie ambizioni professionali.
+        </p>
+        <div class="pills">
+          <span class="pill">🌍 Viaggi</span>
+          <span class="pill">🐾 Animali</span>
+          <span class="pill">🏃 Sport</span>
+          <span class="pill">👶 Educazione</span>
+          <span class="pill">🎭 Animazione</span>
+        </div>
+      </div>
+
+      <div class="about-highlights">
+        <div class="highlight-card">
+          <div class="hi-icon orange"><i class="fa-solid fa-earth-europe"></i></div>
+          <div class="hi-text">
+            <h4>Prospettiva Internazionale</h4>
+            <p>Passione per culture diverse e relazioni internazionali</p>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="hi-icon teal"><i class="fa-solid fa-people-group"></i></div>
+          <div class="hi-text">
+            <h4>Orientata alle Persone</h4>
+            <p>Capacità di comunicare e lavorare con gruppi diversi</p>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="hi-icon gold"><i class="fa-solid fa-star"></i></div>
+          <div class="hi-text">
+            <h4>Dinamica e Flessibile</h4>
+            <p>Adattabilità a contesti in continua evoluzione</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── EDUCATION ───────────── -->
+<section id="education">
+  <div class="section-inner">
+    <span class="section-tag">Percorso Formativo</span>
+    <h2 class="section-title">La mia <span>Formazione</span></h2>
+    <div class="timeline fade-up">
+      <div class="tl-item">
+        <div class="tl-date">2024 – in corso</div>
+        <div class="tl-title">Laurea Triennale – Turismo Management e Cultura</div>
+        <div class="tl-sub">IULM – Libera Università di Lingue e Comunicazione, Milano</div>
+        <div class="tl-desc">
+          Percorso multidisciplinare che unisce economia del turismo, marketing, heritage
+          management e relazioni interculturali.
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2019 – 2024</div>
+        <div class="tl-title">Diploma di Liceo Linguistico</div>
+        <div class="tl-sub">Liceo Galileo Galilei, Legnano (VA)</div>
+        <div class="tl-desc">
+          Cinque anni di studio intensivo delle lingue straniere (Inglese, Spagnolo,
+          Francese), letteratura, storia e scienze umane.
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2023</div>
+        <div class="tl-title">Certificazione ICDL – Patente Europea del Computer</div>
+        <div class="tl-sub">AICA</div>
+        <div class="tl-desc">
+          Competenze digitali certificate: elaborazione testi, fogli di calcolo,
+          presentazioni, navigazione e sicurezza online.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── EXPERIENCE ───────────── -->
+<section id="experience">
+  <div class="section-inner">
+    <span class="section-tag">Esperienza Professionale</span>
+    <h2 class="section-title">Le mie <span>Esperienze</span></h2>
+    <div class="exp-grid fade-up">
+      <div class="exp-card">
+        <div class="exp-icon">🎭</div>
+        <div class="exp-title">Animatrice</div>
+        <div class="exp-where">Attività di animazione – Legnano</div>
+        <div class="exp-desc">
+          Organizzazione e conduzione di attività ricreative per gruppi di bambini
+          e ragazzi. Ho sviluppato capacità di leadership, creatività e gestione
+          di situazioni imprevedibili.
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">👶</div>
+        <div class="exp-title">Babysitter</div>
+        <div class="exp-where">Freelance – Legnano e dintorni</div>
+        <div class="exp-desc">
+          Assistenza e cura di bambini di varie fasce d'età. Esperienza nel
+          supporto scolastico, gestione delle routine quotidiane e costruzione
+          di un rapporto di fiducia con le famiglie.
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🏢</div>
+        <div class="exp-title">Stage Lavorativo</div>
+        <div class="exp-where">La Mano – Legnano</div>
+        <div class="exp-desc">
+          Primo contatto con il mondo professionale: ho acquisito competenze
+          pratiche in ambito organizzativo, gestione del tempo e lavoro in team,
+          imparando a operare in un contesto strutturato.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── SKILLS ───────────── -->
+<section id="skills">
+  <div class="section-inner">
+    <span class="section-tag">Le mie Competenze</span>
+    <h2 class="section-title">Skills &amp; <span>Certificazioni</span></h2>
+    <div class="skills-grid fade-up">
+      <!-- Lingue -->
+      <div class="skill-group">
+        <h3><i class="fa-solid fa-language"></i> Competenze Linguistiche</h3>
+        <div class="skill-bar">
+          <div class="skill-label"><span>Italiano</span><span>Madrelingua</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-label"><span>Inglese</span><span>B2 – Upper Intermediate</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-label"><span>Spagnolo</span><span>B2 – Upper Intermediate</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-label"><span>Francese</span><span>A2 – Elementare</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
+        </div>
+      </div>
+
+      <!-- Certificazioni -->
+      <div class="skill-group">
+        <h3><i class="fa-solid fa-certificate"></i> Certificazioni</h3>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <div class="cert-icon"><i class="fa-solid fa-flag"></i></div>
+            <div>
+              <div class="cert-name">Cambridge English – B2</div>
+              <div class="cert-sub">Certificazione internazionale di lingua inglese</div>
+            </div>
+          </li>
+          <li class="cert-item">
+            <div class="cert-icon"><i class="fa-solid fa-flag"></i></div>
+            <div>
+              <div class="cert-name">DELE Español – B2</div>
+              <div class="cert-sub">Certificazione ufficiale di lingua spagnola</div>
+            </div>
+          </li>
+          <li class="cert-item">
+            <div class="cert-icon"><i class="fa-solid fa-computer"></i></div>
+            <div>
+              <div class="cert-name">ICDL – Patente Europea del Computer</div>
+              <div class="cert-sub">Competenze digitali certificate AICA</div>
+            </div>
+          </li>
+          <li class="cert-item">
+            <div class="cert-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div>
+              <div class="cert-name">Diploma Liceo Linguistico</div>
+              <div class="cert-sub">Liceo Galileo Galilei, Legnano</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Soft skills -->
+    <div class="soft-skills fade-up">
+      <h3 style="font-size:1rem;font-weight:600;margin-bottom:1.4rem;">
+        <i class="fa-solid fa-heart" style="color:var(--terracotta);margin-right:.5rem;"></i>
+        Soft Skills
+      </h3>
+      <div class="soft-grid">
+        <div class="soft-card"><i class="fa-solid fa-comments"></i><span>Comunicazione Efficace</span></div>
+        <div class="soft-card"><i class="fa-solid fa-puzzle-piece"></i><span>Problem Solving</span></div>
+        <div class="soft-card"><i class="fa-solid fa-users"></i><span>Lavoro di Squadra</span></div>
+        <div class="soft-card"><i class="fa-solid fa-clock-rotate-left"></i><span>Gestione del Tempo</span></div>
+        <div class="soft-card"><i class="fa-solid fa-shuffle"></i><span>Flessibilità</span></div>
+        <div class="soft-card"><i class="fa-solid fa-lightbulb"></i><span>Creatività</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── INTERESTS ───────────── -->
+<section id="interests">
+  <div class="section-inner">
+    <span class="section-tag" style="color:rgba(255,255,255,.7);">Passioni</span>
+    <h2 class="section-title" style="color:#fff;">I miei <span style="color:var(--gold)">Interessi</span></h2>
+    <div class="interests-grid fade-up">
+      <div class="interest-card">
+        <i class="fa-solid fa-plane-departure"></i>
+        <h3>Viaggi</h3>
+        <p>Esplorare nuovi paesi, immergermi in culture diverse e raccogliere esperienze che ampliano la mia visione del mondo.</p>
+      </div>
+      <div class="interest-card">
+        <i class="fa-solid fa-dumbbell"></i>
+        <h3>Sport</h3>
+        <p>Allenarmi è parte della mia routine quotidiana: mi aiuta a mantenere energia, disciplina e benessere mentale.</p>
+      </div>
+      <div class="interest-card">
+        <i class="fa-solid fa-paw"></i>
+        <h3>Animali</h3>
+        <p>Grande passione per gli animali: la loro compagnia mi insegna empatia, responsabilità e connessione con la natura.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── CONTACT ───────────── -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-wrapper">
+      <div class="contact-intro fade-up">
+        <span class="section-tag">Contatti</span>
+        <h2 class="section-title">Parliamo <span>insieme</span></h2>
+        <p>
+          Sono aperta a opportunità di stage, collaborazioni nel settore turistico
+          e nuove connessioni professionali. Non esitare a scrivermi!
+        </p>
+        <div class="contact-links">
+          <a href="tel:+393283613658" class="contact-link">
+            <div class="cl-icon terracotta"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <div class="cl-label">Telefono</div>
+              <div class="cl-value">+39 328 361 3658</div>
+            </div>
+          </a>
+          <a href="mailto:mbrandolini06@gmail.com" class="contact-link">
+            <div class="cl-icon teal"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <div class="cl-label">Email</div>
+              <div class="cl-value">mbrandolini06@gmail.com</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-card fade-up">
+        <div class="avatar">MB</div>
+        <h3>Matilde Brandolini</h3>
+        <p>Studentessa IULM · Milano</p>
+        <hr class="contact-divider" />
+        <div class="availability">
+          <span class="dot"></span>
+          Disponibile per opportunità
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── FOOTER ───────────── -->
+<footer>
+  <p>Realizzato con <span>♥</span> da Matilde Brandolini · 2025</p>
+  <p style="margin-top:.4rem; font-size:.8rem;">
+    <a href="mailto:mbrandolini06@gmail.com">mbrandolini06@gmail.com</a>
+  </p>
+</footer>
+
+<!-- ───────────── JS ───────────── -->
+<script>
+  // Intersection Observer for fade-up animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Active nav link highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--terracotta)' : '';
+    });
+  });
+</script>
+</body>
+</html>
